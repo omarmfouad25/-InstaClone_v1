@@ -4,9 +4,18 @@
 /storage/*.key
 /vendor
 .env
-.env.backup
+.env.*
+!.env.example
 .phpunit.result.cache
 Homestead.json
 Homestead.yaml
 npm-debug.log
 yarn-error.log
+
+# Local SQLite database, created on first run by the Docker entrypoint
+# or by `touch database/database.sqlite`. Never commit it.
+/database/database.sqlite
+/database/*.sqlite
+
+# macOS
+.DS_Store
