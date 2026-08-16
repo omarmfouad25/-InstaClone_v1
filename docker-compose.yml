@@ -1,0 +1,19 @@
+# One command to run the whole app: docker compose up
+#
+# No database service is needed. The app defaults to SQLite, which is what it was
+# built against, so there is nothing to provision and nothing to configure.
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      # Source is mounted so edits are picked up without a rebuild. The two
+      # anonymous volumes below keep container-built artifacts from being
+      # shadowed by the host directory.
+      - .:/app
+      - /app/vendor
+      - /app/node_modules
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
